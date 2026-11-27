@@ -1,0 +1,43 @@
+{
+  "name": "certichain-academic-verification",
+  "version": "1.0.0",
+  "description": "CertiChain: Blockchain-Based Academic Certificate Issuance and Verification System (Node.js, Express, Cryptographic Merkle/ECDSA Blockchain & Solidity Smart Contract)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed-demo.js",
+    "test": "node --test tests/*.test.js",
+    "deploy:evm": "node scripts/deploy-evm.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "blockchain",
+    "academic-certificates",
+    "credential-verification",
+    "merkle-tree",
+    "ecdsa",
+    "solidity",
+    "express",
+    "sqlite"
+  ],
+  "author": "Final Year Computer Science Project",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.15.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "pdfkit": "^0.17.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
+}

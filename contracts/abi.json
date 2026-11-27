@@ -1,0 +1,16 @@
+[
+  "constructor(string _institutionName)",
+  "function owner() view returns (address)",
+  "function institutionName() view returns (string)",
+  "function authorizedIssuers(address) view returns (bool)",
+  "function setAuthorizedIssuer(address issuer, bool status)",
+  "function issueCertificate(string certificateId, bytes32 credentialHash, bytes32 documentHash, bytes32 studentIdHash)",
+  "function batchIssueCertificates(string[] certificateIds, bytes32[] credentialHashes, bytes32[] documentHashes, bytes32[] studentIdHashes)",
+  "function revokeCertificate(string certificateId, string reason)",
+  "function verifyByCertificateId(string certificateId) view returns (bool exists, bool validAndActive, bytes32 credentialHash, bytes32 documentHash, address issuer, uint64 issuedAt, bool isRevoked, uint64 revokedAt, string revocationReason)",
+  "function verifyByDocumentHash(bytes32 documentHash) view returns (bool exists, bool validAndActive, string certificateId, bytes32 credentialHash, address issuer, uint64 issuedAt, bool isRevoked, string revocationReason)",
+  "function totalAnchoredCertificates() view returns (uint256)",
+  "event IssuerStatusUpdated(address indexed issuer, bool authorized, uint256 timestamp)",
+  "event CertificateIssued(bytes32 indexed certKey, string certificateId, bytes32 credentialHash, bytes32 documentHash, address indexed issuer, uint64 issuedAt)",
+  "event CertificateRevoked(bytes32 indexed certKey, string certificateId, address indexed revokedBy, string reason, uint64 revokedAt)"
+]

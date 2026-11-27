@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSU - KEFFI | Academic Result &amp; Certificate Portal</title>
+  <link rel="icon" type="image/png" href="/nsuk-logo.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       SCREEN 1: NSUK PORTAL SPLIT-SCREEN LOGIN (ug.nsuk.edu.ng PATTERN)
+       ===================================================================== -->
+  <div id="nsukLoginScreen" class="nsuk-login-viewport">
+    <!-- Left Column: Elevated Login Card -->
+    <div class="nsuk-login-left">
+      <div class="nsuk-mobile-crest">
+        <img src="/nsuk-logo.png" alt="NSUK Coat of Arms" />
+        <div>
+          <div class="nsuk-mobile-title">NASARAWA STATE UNIVERSITY, KEFFI</div>
+          <div class="nsuk-mobile-sub">Academic Result &amp; Certificate Portal</div>
+        </div>
+      </div>
+
+      <div class="nsuk-login-card">
+        <div class="nsuk-login-header">
+          <h1 id="loginHeadingTitle">Welcome Back</h1>
+          <p id="loginHeadingSubtitle">Please login below to continue</p>
+        </div>
+
+        <!-- Student | Staff Segmented Role Toggle -->
+        <div class="nsuk-role-toggle" id="loginRoleToggleWrap" role="tablist" aria-label="Select portal user type">
+          <button type="button" class="role-toggle-btn active" data-login-role="student">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Student</span>
+          </button>
+          <button type="button" class="role-toggle-btn" data-login-role="staff">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Staff / Registrar</span>
+          </button>
+        </div>
+
+        <!-- Sign-In Form -->
+        <form id="unifiedLoginForm" class="nsuk-auth-form">
+          <div class="nsuk-field-group">
+            <label for="loginIdentifierInput" id="loginIdentifierLabel">Student ID</label>
+            <div class="nsuk-input-box">
+              <span class="nsuk-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input
+                type="text"
+                id="loginIdentifierInput"
+                placeholder="Enter your Student ID (e.g. FT22ACMP0818)"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="nsuk-field-group">
+            <label for="loginPasswordInput">Password</label>
+            <div class="nsuk-input-box">
+              <span class="nsuk-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <input
+                type="password"
+                id="loginPasswordInput"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" id="togglePwdVisBtn" class="pwd-eye-btn" aria-label="Show or hide password">
+                <svg id="eyeOpenIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eyeOffIcon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="nsuk-forgot-row">
+            <button type="button" id="toggleRegisterModeBtn" class="nsuk-text-link">
+              Activate Student Account
+            </button>
+            <button type="button" id="forgotPwdBtn" class="nsuk-text-link">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" id="unifiedSignInBtn" class="nsuk-signin-btn">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Student Account Activation Form -->
+        <form id="unifiedRegisterForm" class="nsuk-auth-form hidden">
+          <div class="nsuk-field-group">
+            <label for="regStuName">Student Full Name</label>
+            <div class="nsuk-input-box">
+              <input type="text" id="regStuName" placeholder="Enter full name as on Senate list" required />
+            </div>
+          </div>
+          <div class="nsuk-field-group">
+            <label for="regStuMatric">Student ID / Matriculation Number</label>
+            <div class="nsuk-input-box">
+              <input type="text" id="regStuMatric" placeholder="e.g. FT22ACMP0818" required />
+            </div>
+          </div>
+          <div class="nsuk-field-group">
+            <label for="regStuEmail">Email Address</label>
+            <div class="nsuk-input-box">
+              <input type="email" id="regStuEmail" placeholder="student@student.nsuk.edu.ng" required />
+            </div>
+          </div>
+          <div class="nsuk-field-group">
+            <label for="regStuPass">Create Password</label>
+            <div class="nsuk-input-box">
+              <input type="password" id="regStuPass" minlength="6" placeholder="Minimum 6 characters" required />
+            </div>
+          </div>
+          <div class="nsuk-forgot-row">
+            <button type="button" id="backToSignInBtn" class="nsuk-text-link">
+              ← Back to Sign In
+            </button>
+          </div>
+          <button type="submit" class="nsuk-signin-btn">
+            Create Student Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column: #016b4b NSUK Emerald Frosted-Glass Banner -->
+    <div class="nsuk-login-right">
+      <div class="nsuk-banner-pattern"></div>
+      <div class="nsuk-banner-content">
+        <div class="nsuk-banner-header">
+          <div class="nsuk-crest-circle">
+            <img src="/nsuk-logo.png" alt="Nasarawa State University Crest" />
+          </div>
+          <div>
+            <h2 class="nsuk-inst-name">NASARAWA STATE UNIVERSITY, KEFFI</h2>
+            <div class="nsuk-inst-sub">P.M.B. 1022, Keffi, Nasarawa State, Nigeria</div>
+          </div>
+        </div>
+
+        <div class="nsuk-banner-center">
+          <div class="nsuk-message-box">
+            <div class="nsuk-msg-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="nsuk-welcome-title">Academic Result &amp; Certificate Portal</div>
+            <p class="nsuk-welcome-desc">
+              Restricted to registered students and authorized staff of Nasarawa State University, Keffi. Sign in with your Student ID or Staff credentials to continue.
+            </p>
+          </div>
+        </div>
+
+        <div class="nsuk-motto-box">
+          <p class="nsuk-motto-text">“Knowledge for development”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 2: NSUK SIDEBAR PORTAL SHELL (#016b4b DRAWER + TOPBAR)
+       ===================================================================== -->
+  <div id="nsukPortalShell" class="nsuk-app-shell hidden">
+    <!-- Left Navigation Drawer (#016b4b) -->
+    <aside id="nsukSidebar" class="nsuk-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-ring">
+          <img src="/nsuk-logo.png" alt="NSUK Crest" />
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-uni-code">NSUK — KEFFI</span>
+          <span class="sidebar-sys-name" id="sidebarPortalLabel">Student Portal</span>
+        </div>
+      </div>
+
+      <!-- Active User Profile Card inside Drawer -->
+      <div class="sidebar-profile-box">
+        <div class="sidebar-avatar-wrap">
+          <img id="sidebarAvatarImg" class="sidebar-avatar-img hidden" alt="User Photo" />
+          <div class="sidebar-avatar" id="sidebarUserInitials">NS</div>
+        </div>
+        <div class="sidebar-profile-meta">
+          <div class="sidebar-user-name" id="sidebarUserName">Student</div>
+          <div class="sidebar-user-sub" id="sidebarUserSub">FT22ACMP0818</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Portal Navigation">
+        <!-- STUDENT NAVIGATION (Strictly Personal) -->
+        <div id="navGroupStudent" class="hidden">
+          <div class="nav-group-label">STUDENT MENU</div>
+          <button type="button" class="drawer-link active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="drawer-link" data-view="student-result">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            <span>My Result</span>
+          </button>
+          <button type="button" class="drawer-link" data-view="profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile &amp; Settings</span>
+          </button>
+        </div>
+
+        <!-- STAFF / REGISTRAR NAVIGATION -->
+        <div id="navGroupStaff" class="hidden">
+          <div class="nav-group-label">OVERVIEW</div>
+          <button type="button" class="drawer-link active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+
+          <div class="nav-group-label">ACADEMICS &amp; RESULTS</div>
+          <button type="button" class="drawer-link" id="navLinkIssue" data-view="issue">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>Issue Results</span>
+          </button>
+          <button type="button" class="drawer-link" data-view="registry">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Result Registry</span>
+          </button>
+          <button type="button" class="drawer-link" data-view="verify">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Verify Result</span>
+          </button>
+
+          <div class="nav-group-label">ADMINISTRATION</div>
+          <button type="button" class="drawer-link" id="navLinkLedger" data-view="ledger">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            <span>Audit Ledger</span>
+          </button>
+          <button type="button" class="drawer-link" id="navLinkStaffSettings" data-view="staff-settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span>Staff &amp; Role Settings</span>
+          </button>
+          <button type="button" class="drawer-link" data-view="profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            <span>Profile &amp; Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebarLogoutBtn" class="drawer-auth-btn logout-variant">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Main Right Workspace -->
+    <div class="nsuk-main-area">
+      <!-- Top App Bar (no-print) -->
+      <header class="nsuk-topbar no-print">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <div class="topbar-breadcrumb">Nasarawa State University, Keffi</div>
+            <h1 class="topbar-page-title" id="topbarPageTitle">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="session-pill">2025/2026 Academic Session</span>
+          <span class="role-badge" id="topbarRoleBadge">Student</span>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Switch light / dark theme" aria-label="Switch theme">
+            <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="nsuk-content">
+        <!-- =======================================================
+             VIEW 1: PERSONALIZED ROLE-AWARE DASHBOARD
+             ======================================================= -->
+        <section id="view-dashboard" class="view-section active">
+          <div id="dashboardDynamicRoot"></div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 2: STUDENT PERSONAL RESULT (CLEAN + PHOTO + QR + PRINT ONLY)
+             ======================================================= -->
+        <section id="view-student-result" class="view-section hidden">
+          <div id="studentResultViewRoot"></div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 3: PROFILE & SETTINGS (PHOTO UPLOAD + INFO + PASSWORD)
+             ======================================================= -->
+        <section id="view-profile" class="view-section hidden">
+          <div class="two-col-grid">
+            <!-- Passport Photograph Upload Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Passport Photograph</h3>
+                  <p class="muted-text" id="photoHelperSubtitle">
+                    Upload a clear passport photograph. For students, this picture appears directly on your official NSUK Result.
+                  </p>
+                </div>
+              </div>
+
+              <div class="passport-upload-layout">
+                <div class="passport-preview-frame">
+                  <img id="profilePhotoPreviewImg" class="passport-preview-img hidden" alt="Passport Photograph" />
+                  <div id="profilePhotoPlaceholder" class="passport-placeholder">
+                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>No Picture Uploaded</span>
+                  </div>
+                </div>
+
+                <div class="passport-upload-controls">
+                  <input type="file" id="passportFileInput" accept="image/png,image/jpeg,image/webp" class="hidden-file" />
+                  <button type="button" id="choosePassportBtn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload / Change Picture</span>
+                  </button>
+                  <p class="muted-text mt-8">
+                    Accepted formats: JPG, PNG, or WebP (clear front-facing passport photograph on plain background recommended).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Security Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Account Security &amp; Password</h3>
+                  <p class="muted-text">Keep your NSUK portal account secure by updating your password.</p>
+                </div>
+              </div>
+
+              <form id="changePasswordForm" class="stack-form">
+                <div class="form-group">
+                  <label for="curPasswordInput">Current Password</label>
+                  <input type="password" id="curPasswordInput" placeholder="Enter current password" required />
+                </div>
+                <div class="form-group">
+                  <label for="newPasswordInput">New Password</label>
+                  <input type="password" id="newPasswordInput" minlength="6" placeholder="Minimum 6 characters" required />
+                </div>
+                <div class="form-group">
+                  <label for="confirmPasswordInput">Confirm New Password</label>
+                  <input type="password" id="confirmPasswordInput" minlength="6" placeholder="Re-enter new password" required />
+                </div>
+                <div class="btn-row justify-end mt-8">
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Personal Profile Details Form -->
+          <div class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h3>Personal &amp; Academic Profile Details</h3>
+                <p class="muted-text">Review your official University identity and keep your contact details up to date.</p>
+              </div>
+            </div>
+
+            <form id="updateProfileForm" class="form-grid-3">
+              <div class="form-group">
+                <label for="profFullName">Full Name (Official Record)</label>
+                <input type="text" id="profFullName" readonly class="readonly-input" />
+              </div>
+              <div class="form-group">
+                <label for="profIdNumber" id="profIdLabel">Student / Staff ID</label>
+                <input type="text" id="profIdNumber" readonly class="readonly-input" />
+              </div>
+              <div class="form-group">
+                <label for="profEmail">Email Address</label>
+                <input type="email" id="profEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="profPhone">Phone Number</label>
+                <input type="text" id="profPhone" placeholder="+234 800 000 0000" />
+              </div>
+              <div class="form-group">
+                <label for="profDepartment">Department / Unit</label>
+                <input type="text" id="profDepartment" />
+              </div>
+              <div class="form-group">
+                <label for="profFaculty">Faculty / Division</label>
+                <input type="text" id="profFaculty" />
+              </div>
+              <div class="form-group span-full">
+                <label for="profAddress">Residential / Office Address</label>
+                <input type="text" id="profAddress" placeholder="Enter your current address in Keffi / Nasarawa State" />
+              </div>
+              <div class="form-actions-span">
+                <button type="submit" class="btn btn-primary">Save Profile Settings</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 4: STAFF — ISSUE RESULTS (SINGLE & BATCH CSV)
+             ======================================================= -->
+        <section id="view-issue" class="view-section hidden">
+          <div class="card mb-20">
+            <div class="verify-card-top">
+              <div class="sub-tabs" role="tablist">
+                <button type="button" class="sub-tab active" data-issue-mode="single">
+                  <span>Single Student Result Entry</span>
+                </button>
+                <button type="button" class="sub-tab" data-issue-mode="batch">
+                  <span>Batch CSV Upload</span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="fillSampleGraduateBtn">
+                Auto-Fill Sample Record
+              </button>
+            </div>
+
+            <!-- Single Result Entry -->
+            <div id="issueMode-single" class="mt-20">
+              <form id="issueCertForm" class="form-grid-3">
+                <div class="form-group">
+                  <label for="issStudentName">Student Full Name *</label>
+                  <input type="text" id="issStudentName" placeholder="e.g. Maryam Abdullahi Sule" required />
+                </div>
+                <div class="form-group">
+                  <label for="issMatric">Student ID / Matriculation No *</label>
+                  <input type="text" id="issMatric" placeholder="e.g. FT22ACMP0915" required />
+                </div>
+                <div class="form-group">
+                  <label for="issEmail">Student Email</label>
+                  <input type="email" id="issEmail" placeholder="student@student.nsuk.edu.ng" />
+                </div>
+
+                <div class="form-group">
+                  <label for="issDegreeType">Degree Awarded *</label>
+                  <select id="issDegreeType" required>
+                    <option value="B.Sc.">B.Sc. (Bachelor of Science)</option>
+                    <option value="B.A.">B.A. (Bachelor of Arts)</option>
+                    <option value="LL.B.">LL.B. (Bachelor of Laws)</option>
+                    <option value="B.Sc. (Ed.)">B.Sc. (Ed.) (Science Education)</option>
+                    <option value="M.Sc.">M.Sc. (Master of Science)</option>
+                    <option value="Ph.D.">Ph.D. (Doctor of Philosophy)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="issProgramme">Department / Programme *</label>
+                  <input type="text" id="issProgramme" placeholder="e.g. Computer Science" required />
+                </div>
+                <div class="form-group">
+                  <label for="issFaculty">Faculty *</label>
+                  <input type="text" id="issFaculty" value="Faculty of Natural and Applied Sciences" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="issHonours">Class of Degree *</label>
+                  <select id="issHonours" required>
+                    <option value="First Class Honours">First Class Honours</option>
+                    <option value="Second Class Honours (Upper Division)">Second Class Honours (Upper Division)</option>
+                    <option value="Second Class Honours (Lower Division)">Second Class Honours (Lower Division)</option>
+                    <option value="Third Class Honours">Third Class Honours</option>
+                    <option value="Distinction">Distinction</option>
+                    <option value="Pass">Pass</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="issCgpa">Final CGPA (5.00 Scale)</label>
+                  <input type="number" id="issCgpa" step="0.01" min="0" max="5" placeholder="4.82" />
+                </div>
+                <div class="form-group">
+                  <label for="issGradDate">Senate Approval Date *</label>
+                  <input type="date" id="issGradDate" value="2026-07-18" required />
+                </div>
+
+                <div class="form-actions-span">
+                  <button type="submit" class="btn btn-primary btn-lg" id="issueCertSubmitBtn">
+                    Approve &amp; Issue Official NSUK Result
+                  </button>
+                </div>
+              </form>
+              <div id="issuedSuccessBanner" class="hidden mt-16"></div>
+            </div>
+
+            <!-- Batch CSV Upload -->
+            <div id="issueMode-batch" class="hidden mt-20">
+              <div class="card-header">
+                <div>
+                  <h3>Senate Graduation Roster (.csv) Upload</h3>
+                  <p class="muted-text">
+                    Upload an approved CSV roster to issue official NSUK results and automatically provision Student Portal accounts.
+                  </p>
+                </div>
+                <button type="button" id="downloadSampleCsvBtn" class="btn btn-secondary btn-sm">
+                  Download NSUK CSV Template
+                </button>
+              </div>
+              <form id="batchCsvForm" class="batch-upload-area">
+                <input type="file" id="batchCsvInput" accept=".csv,text/csv" required />
+                <button type="submit" class="btn btn-primary" id="batchSubmitBtn">
+                  Validate Roster &amp; Issue Batch Results
+                </button>
+              </form>
+              <div id="batchResultBanner" class="hidden mt-16"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 5: STAFF — MASTER RESULT REGISTRY & REVOCATION
+             ======================================================= -->
+        <section id="view-registry" class="view-section hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>NSUK Master Result &amp; Certificate Registry</h3>
+                <p class="muted-text">Search issued student results, preview official certificates, or process Senate revocations.</p>
+              </div>
+              <div class="registry-toolbar">
+                <input type="text" id="regSearchInput" placeholder="Search Student Name, Student ID (FT22ACMP...), or Ref ID..." />
+                <select id="regStatusFilter">
+                  <option value="">All Standing</option>
+                  <option value="ACTIVE">Active Only</option>
+                  <option value="REVOKED">Revoked Only</option>
+                </select>
+                <button type="button" class="btn btn-secondary" id="regSearchBtn">Filter</button>
+              </div>
+            </div>
+            <div id="regCertificatesTable" class="table-wrap mt-12"></div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 6: STAFF — VERIFY CERTIFICATE (ID / QR / PDF)
+             ======================================================= -->
+        <section id="view-verify" class="view-section hidden">
+          <div class="card verify-box-card">
+            <div class="verify-card-top">
+              <div class="sub-tabs" role="tablist">
+                <button type="button" class="sub-tab active" data-verify-mode="lookup">
+                  <span>Verify by Reference ID / QR Code</span>
+                </button>
+                <button type="button" class="sub-tab" data-verify-mode="pdf">
+                  <span>Verify Official PDF Document</span>
+                </button>
+              </div>
+              <span class="security-hint">Authorized Staff Verification Module</span>
+            </div>
+
+            <div id="verifyMode-lookup" class="verify-mode-panel">
+              <form id="lookupVerifyForm" class="verify-search-bar">
+                <div class="search-input-wrap">
+                  <svg class="search-lead-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  <input
+                    type="text"
+                    id="verifyQueryInput"
+                    placeholder="Enter NSUK Certificate Reference ID (e.g. NSUK-2026-CSC-0001)..."
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" id="lookupSubmitBtn">
+                  Verify Record
+                </button>
+              </form>
+            </div>
+
+            <div id="verifyMode-pdf" class="verify-mode-panel hidden">
+              <div id="pdfDropZone" class="drop-zone" tabindex="0" role="button">
+                <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="hidden-file" />
+                <div class="drop-icon-circle">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                </div>
+                <h3>Drop a PDF Certificate Here or Click to Browse</h3>
+                <p>Verifies exact document authenticity against the NSUK Registry.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="verificationResultContainer" class="hidden"></div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 7: REGISTRAR / ACADEMIC SEC — AUDIT LEDGER
+             ======================================================= -->
+        <section id="view-ledger" class="view-section hidden">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3>NSUK Immutable Academic Audit Ledger</h3>
+                <p class="muted-text">Administrative audit trail of all result issuances, passport updates, and Senate revocations.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="runChainAuditBtn" class="btn btn-primary btn-sm">
+                  Verify Full Ledger Integrity
+                </button>
+                <button type="button" id="refreshExplorerBtn" class="btn btn-secondary btn-sm">
+                  Refresh
+                </button>
+              </div>
+            </div>
+            <div id="chainHorizontalRibbon" class="chain-ribbon mt-12"></div>
+            <div id="chainAuditOutput" class="hidden mt-12"></div>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="card">
+              <div class="card-header-compact">
+                <h3>Ledger Blocks</h3>
+                <span id="explorerBlockCountBadge" class="pill">0 Blocks</span>
+              </div>
+              <div id="blocksTimelineList" class="blocks-timeline"></div>
+            </div>
+            <div class="card">
+              <div class="card-header-compact">
+                <h3 id="selectedBlockTitle">Block Details</h3>
+              </div>
+              <div id="blockDetailInspector"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             VIEW 8: REGISTRAR ONLY — STAFF & ROLE SETTINGS
+             ======================================================= -->
+        <section id="view-staff-settings" class="view-section hidden">
+          <!-- Add New Staff Card -->
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3>Add University Staff &amp; Assign Portal Role</h3>
+                <p class="muted-text">
+                  Create official NSUK Staff portal accounts and grant administrative roles (Registrar, Result Admin, or Academic Secretary).
+                </p>
+              </div>
+            </div>
+
+            <form id="addStaffForm" class="form-grid-3">
+              <div class="form-group">
+                <label for="stfFullName">Staff Full Name *</label>
+                <input type="text" id="stfFullName" placeholder="e.g. Dr. Aisha M. Bello" required />
+              </div>
+              <div class="form-group">
+                <label for="stfStaffId">Official Staff ID *</label>
+                <input type="text" id="stfStaffId" placeholder="e.g. NSUK/STAFF/ADM04" required />
+              </div>
+              <div class="form-group">
+                <label for="stfEmail">Official Email *</label>
+                <input type="email" id="stfEmail" placeholder="staff.name@nsuk.edu.ng" required />
+              </div>
+              <div class="form-group">
+                <label for="stfDepartment">Department / Unit *</label>
+                <input type="text" id="stfDepartment" placeholder="e.g. Examinations & Records" required />
+              </div>
+              <div class="form-group">
+                <label for="stfRole">Assigned Portal Role *</label>
+                <select id="stfRole" required>
+                  <option value="result_admin">Result Admin / Exams Officer (Issue &amp; Verify)</option>
+                  <option value="academic_secretary">Academic Secretary / Verification Officer (Verify &amp; Audit)</option>
+                  <option value="registrar">University Registrar (Full Admin &amp; Staff Roles)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="stfPassword">Initial Password *</label>
+                <input type="password" id="stfPassword" minlength="6" placeholder="Minimum 6 characters" required />
+              </div>
+              <div class="form-actions-span">
+                <button type="submit" class="btn btn-primary" id="addStaffSubmitBtn">
+                  + Create Staff Account &amp; Assign Role
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Manage Existing Staff & Roles Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>University Staff Directory &amp; Role Permissions</h3>
+                <p class="muted-text">Update staff roles or suspend/activate staff portal access in real time.</p>
+              </div>
+            </div>
+            <div id="staffDirectoryTableWrap" class="table-wrap mt-12"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="nsuk-footer no-print">
+        <div><strong>Nasarawa State University, Keffi (NSUK)</strong> • Motto: <em>“Knowledge for Development”</em></div>
+        <div>Academic Result &amp; Certificate Portal</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Registrar Revocation Modal -->
+  <div id="revokeModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Senate Result Revocation</h3>
+      <p class="muted-text">
+        Revoking <strong id="revokeTargetCertId"></strong> marks this academic result as withdrawn across the University Registry.
+      </p>
+      <form id="revokeCertForm">
+        <div class="form-group mt-12">
+          <label for="revokeReasonInput">Official NSUK Senate Resolution / Reason *</label>
+          <textarea id="revokeReasonInput" rows="3" placeholder="e.g. Withdrawn per NSUK Senate Resolution #SEN-2026-21..." required></textarea>
+        </div>
+        <div class="btn-row justify-end mt-16">
+          <button type="button" class="btn btn-secondary" id="cancelRevokeBtn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Revocation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Staff Result Print / Preview Modal -->
+  <div id="staffPreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-xl">
+      <div class="card-header no-print">
+        <h3>Official NSUK Student Result Preview</h3>
+        <div class="btn-row">
+          <button type="button" id="printStaffPreviewBtn" class="btn btn-primary btn-sm">Print Result</button>
+          <button type="button" id="closeStaffPreviewBtn" class="btn btn-secondary btn-sm">Close</button>
+        </div>
+      </div>
+      <div id="staffPreviewBody"></div>
+    </div>
+  </div>
+
+  <!-- Password Recovery Info Modal -->
+  <div id="forgotModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>NSUK Portal Password Assistance</h3>
+      <p class="muted-text mt-8">
+        Students and staff requiring password resets should visit the <strong>NSUK ICT Directorate</strong> (Main Campus, Keffi–Akwanga Road) with their University ID card or contact <code>ictsupport@nsuk.edu.ng</code>.
+      </p>
+      <div class="btn-row justify-end mt-16">
+        <button type="button" id="closeForgotModalBtn" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
